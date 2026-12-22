@@ -1684,3 +1684,27 @@
 
             // Smooth Camera Preset / Hotspot Transition
             if (state.isTransitioningCamera) {
+                camera.position.lerp(state.cameraTargetPos, delta * 3.5);
+                controls.target.lerp(state.controlsTargetPos, delta * 3.5);
+                if (
+                    camera.position.distanceTo(state.cameraTargetPos) < 0.25 &&
+                    controls.target.distanceTo(state.controlsTargetPos) < 0.25
+                ) {
+                    state.isTransitioningCamera = false;
+                }
+            }
+
+            controls.update();
+            updateHotspotPositions();
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function () {
+            init();
+        };
+        if (document.readyState === 'complete') {
+            init();
+        }
+    </script>
+</body>
+</html>
