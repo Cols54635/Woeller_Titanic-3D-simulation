@@ -1,3 +1,4 @@
+from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -18,7 +19,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-with open("titanic_3d.html", "r", encoding="utf-8") as f:
-    html_content = f.read()
+html_path = Path(__file__).parent / "titanicsimulator.py"
+html_content = html_path.read_text(encoding="utf-8")
 
 components.html(html_content, height=850, scrolling=False)
